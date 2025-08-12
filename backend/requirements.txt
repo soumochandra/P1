@@ -1,0 +1,14 @@
+flask
+flask-cors
+numpy
+pickle-mixin
+gunicorn
+services:
+  - type: web
+    name: backend
+    env: python
+    buildCommand: ""
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PORT
+        value: 5000
